@@ -1,0 +1,60 @@
+# Account vending list. To add an account: add an entry here and open a pull request.
+# Every value is a placeholder. "example.com" addresses and the fictional organization "acme" only.
+#
+# ou must be a name from modules/organization (child OU names, or a top-level OU name).
+
+security:
+  email: aws+security@example.com
+  ou: Security
+  environment: shared
+  purpose: security tooling and audit access
+  owner: platform-team
+
+log-archive:
+  email: aws+log-archive@example.com
+  ou: Security
+  environment: shared
+  purpose: immutable audit and flow logs
+  owner: platform-team
+
+platform-dev:
+  email: aws+platform-dev@example.com
+  ou: Platform-Dev
+  environment: dev
+  purpose: shared VPC, registry, state and GitOps hub for dev
+  owner: platform-team
+
+platform-stage:
+  email: aws+platform-stage@example.com
+  ou: Platform-Stage
+  environment: stage
+  purpose: shared VPC, registry, state and GitOps hub for stage
+  owner: platform-team
+
+platform-prod:
+  email: aws+platform-prod@example.com
+  ou: Platform-Prod
+  environment: prod
+  purpose: shared VPC, registry, state and GitOps hub for prod
+  owner: platform-team
+
+orders-dev:
+  email: aws+orders-dev@example.com
+  ou: Products-Dev
+  environment: dev
+  purpose: example product workloads
+  owner: orders-team
+
+orders-stage:
+  email: aws+orders-stage@example.com
+  ou: Products-Stage
+  environment: stage
+  purpose: example product workloads
+  owner: orders-team
+
+orders-prod:
+  email: aws+orders-prod@example.com
+  ou: Products-Prod
+  environment: prod
+  purpose: example product workloads
+  owner: orders-team

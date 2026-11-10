@@ -66,7 +66,16 @@ scripts/check.sh  formatting, validation, behaviour tests, security scan
 docs/             account model, RAM guide, bootstrap, guardrails, decisions
 ```
 
-Related repositories: modules in [`Sourabh_tf`](../Sourabh_tf), product infrastructure in [`infra-live`](../infra-live), applications in [`Sourabh_gitops`](../Sourabh_gitops), shared pipelines in [`platform-workflows`](../platform-workflows), and the reasoning in [`platform-architecture`](../platform-architecture).
+## What this repository owns, and what it hands on
+
+| Owned here | Handed to |
+|---|---|
+| Organization, OUs, guardrails, account vending | every other repository (accounts exist because of this one) |
+| Shared VPC per environment, shared to product accounts | [`infra-live`](https://github.com/guhasourav1990-art/infra-live) (platform cluster uses the shared subnets) and each product |
+| Terraform state bucket per environment (in the platform account) | every pipeline of that environment |
+| Address plan (IPAM) | the VPCs |
+
+Not here, on purpose: the platform EKS cluster and the container registry per environment ([`infra-live`](https://github.com/guhasourav1990-art/infra-live)), the hub ArgoCD and add-ons ([`argocd-platform`](https://github.com/guhasourav1990-art/argocd-platform)), modules ([`terraform-modules`](https://github.com/guhasourav1990-art/terraform-modules)), pipelines ([`platform-workflows`](https://github.com/guhasourav1990-art/platform-workflows)), applications ([`gitops-apps`](https://github.com/guhasourav1990-art/gitops-apps)), the pattern a team copies ([`example-product`](https://github.com/guhasourav1990-art/example-product)), and the reasoning ([`platform-architecture`](https://github.com/guhasourav1990-art/platform-architecture)).
 
 ## Verified status
 
@@ -84,7 +93,7 @@ Related repositories: modules in [`Sourabh_tf`](../Sourabh_tf), product infrastr
 
 - **Mocked, not applied.** A plan against a real organization will find things a mock cannot: service quotas, email uniqueness, SCP side effects.
 - **IPAM delegated admin** is not created here. Delegating it needs one call in the management account ([bootstrap order](docs/bootstrap-order.md)).
-- **Single region home.** A second region needs a second VPC per platform account and a recovery-tier decision ([system design 01](../platform-architecture/docs/system-design/01-multi-region-failover.md)).
+- **Single region home.** A second region needs a second VPC per platform account and a recovery-tier decision ([system design 01](https://github.com/guhasourav1990-art/platform-architecture/blob/main/docs/system-design/01-multi-region-failover.md)).
 - **Identity** (SSO permission sets, break-glass role) is described, not coded.
 
 ## License

@@ -58,7 +58,7 @@ At large scale organizations often combine them: shared VPCs per environment for
 - Module: [`modules/shared-vpc`](../modules/shared-vpc/main.tf) creates the VPC, subnets, NAT, flow logs, and the RAM share of **private subnets only** (a test asserts the public subnets are not shared).
 - Stack: [`live/platform/dev`](../live/platform/dev/main.tf) calls the module with the products OU as the principal.
 - Switch on RAM for the organization: [`modules/organization`](../modules/organization/main.tf).
-- A product reads the subnet ids from this stack's outputs. In [`infra-live`](../../infra-live) those ids are the `vpc_id` and private subnet inputs of the product stack.
+- A product reads the subnet ids from this stack's outputs. In [`infra-live`](https://github.com/guhasourav1990-art/infra-live) those ids are the `vpc_id` and private subnet inputs of the product stack.
 
 ## NAT choices
 

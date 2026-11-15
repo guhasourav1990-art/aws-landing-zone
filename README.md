@@ -83,7 +83,7 @@ Not here, on purpose: the platform EKS cluster and the container registry per en
 |---|---|---|
 | All modules and stacks are valid Terraform | `scripts/check.sh` | ✅ run locally |
 | Sharing, NAT modes and input guards behave as designed (mocked cloud) | `terraform test`, 9 tests | ✅ run locally |
-| Security scan clean | checkov, 49 checks passed, 0 failed | ✅ run locally |
+| Security scan clean | checkov, 63 checks passed, 0 failed; the exceptions are written with their reason in `modules/state-backend` | ✅ run locally |
 | CI workflow green on GitHub | none | 🎯 not yet run |
 | Applied to a real AWS organization | none | 🎯 not done, not claimed |
 | VPCs allocated from IPAM automatically | none | 🎯 CIDRs are chosen inside IPAM-reserved ranges by hand |
@@ -95,6 +95,7 @@ Not here, on purpose: the platform EKS cluster and the container registry per en
 - **IPAM delegated admin** is not created here. Delegating it needs one call in the management account ([bootstrap order](docs/bootstrap-order.md)).
 - **Single region home.** A second region needs a second VPC per platform account and a recovery-tier decision ([system design 01](https://github.com/guhasourav1990-art/platform-architecture/blob/main/docs/system-design/01-multi-region-failover.md)).
 - **Identity** (SSO permission sets, break-glass role) is described, not coded.
+- **State bucket access logging** is off. It needs the central log-archive bucket, which is not created here. The policy scan exception in `modules/state-backend` says so in the code.
 
 ## License
 

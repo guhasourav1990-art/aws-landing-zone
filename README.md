@@ -75,7 +75,7 @@ docs/             account model, RAM guide, bootstrap, guardrails, decisions
 | Terraform state bucket per environment (in the platform account) | every pipeline of that environment |
 | Address plan (IPAM) | the VPCs |
 
-Not here, on purpose: the platform EKS cluster and the container registry per environment ([`infra-live`](https://github.com/guhasourav1990-art/infra-live)), the hub ArgoCD and add-ons ([`argocd-platform`](https://github.com/guhasourav1990-art/argocd-platform)), modules ([`terraform-modules`](https://github.com/guhasourav1990-art/terraform-modules)), pipelines ([`platform-workflows`](https://github.com/guhasourav1990-art/platform-workflows)), applications ([`gitops-apps`](https://github.com/guhasourav1990-art/gitops-apps)), the pattern a team copies ([`example-product`](https://github.com/guhasourav1990-art/example-product)), and the reasoning ([`platform-architecture`](https://github.com/guhasourav1990-art/platform-architecture)).
+Not here, on purpose: the platform EKS cluster and the container registry per environment ([`infra-live`](https://github.com/guhasourav1990-art/infra-live)), the hub ArgoCD and add-ons ([`argocd-platform`](https://github.com/guhasourav1990-art/argocd-platform)), modules ([`terraform-modules`](https://github.com/guhasourav1990-art/terraform-modules)), pipelines ([`platform-workflows`](https://github.com/guhasourav1990-art/platform-workflows)), applications ([`gitops-apps`](https://github.com/guhasourav1990-art/gitops-apps)), and the pattern a team copies ([`example-product`](https://github.com/guhasourav1990-art/example-product)).
 
 ## Verified status
 
@@ -93,7 +93,7 @@ Not here, on purpose: the platform EKS cluster and the container registry per en
 
 - **Mocked, not applied.** A plan against a real organization will find things a mock cannot: service quotas, email uniqueness, SCP side effects.
 - **IPAM delegated admin** is not created here. Delegating it needs one call in the management account ([bootstrap order](docs/bootstrap-order.md)).
-- **Single region home.** A second region needs a second VPC per platform account and a recovery-tier decision ([system design 01](https://github.com/guhasourav1990-art/platform-architecture/blob/main/docs/system-design/01-multi-region-failover.md)).
+- **Single region home.** A second region needs a second VPC per platform account and a recovery-tier decision ([system design 01](https://github.com/guhasourav1990-art/system-design/blob/main/01-multi-region-failover.md)).
 - **Identity** (SSO permission sets, break-glass role) is described, not coded.
 - **State bucket access logging** is off. It needs the central log-archive bucket, which is not created here. The policy scan exception in `modules/state-backend` says so in the code.
 

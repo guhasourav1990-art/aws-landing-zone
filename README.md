@@ -84,7 +84,7 @@ Not here, on purpose: the platform EKS cluster and the container registry per en
 | All modules and stacks are valid Terraform | `scripts/check.sh` | ✅ run locally |
 | Sharing, NAT modes and input guards behave as designed (mocked cloud) | `terraform test`, 9 tests | ✅ run locally |
 | Security scan clean | checkov, 63 checks passed, 0 failed; the exceptions are written with their reason in `modules/state-backend` | ✅ run locally |
-| CI workflow green on GitHub | none | 🎯 not yet run |
+| CI workflow green on GitHub | [ci workflow](https://github.com/guhasourav1990-art/aws-landing-zone/actions/workflows/ci.yml) | ✅ ran in CI, green on main |
 | Applied to a real AWS organization | none | 🎯 not done, not claimed |
 | VPCs allocated from IPAM automatically | none | 🎯 CIDRs are chosen inside IPAM-reserved ranges by hand |
 | Transit Gateway, central egress, inspection | none | 🎯 not modelled |
